@@ -8,7 +8,9 @@ from planner.planner import Planner
 from capabilities.manager import CapabilityManager
 from memory.memory_manager import MemoryManager
 from missions.mission import Mission
-
+from pipeline.pipeline import MissionPipeline
+from skills.research.research import ResearchSkill
+from missions.mission_factory import MissionFactory
 class Jarvis:
 
     def __init__(self):
@@ -29,6 +31,7 @@ class Jarvis:
 
         self.skills.register(HelloSkill())
   
+        self.skills.register(ResearchSkill())
         self.planner = Planner()
 
         self.capabilities = CapabilityManager()
@@ -44,6 +47,13 @@ class Jarvis:
             "memory",
             self.memory
         )
+        
+        self.pipeline = MissionPipeline(
+            self.brain,
+            self.planner,
+            self.capabilities
+        )
+        self.mission_factory = MissionFactory()
     def start(self):
 
         print("=" * 50)
@@ -54,21 +64,25 @@ class Jarvis:
 
         self.kernel.boot()
 
-        startup_mission = Mission(
-            goal="Boot JARVIS"
+        startup_mission = self.mission_factory.create(
+
+            "Remember that tomorrow I have an interview."
+
         )
 
-        decision = self.brain.think(startup_mission)
-
-        plan = self.planner.create_plan_from_decision(
-            decision
+        context = self.pipeline.process(
+            startup_mission
         )
 
         print("Brain Decision")
-        print(decision)
+        print(context.decision)
 
         print(self.skills.get("hello").execute())
-
+        print(
+            self.skills.get("research").execute(
+                mission=startup_mission
+            )
+        )
         self.memory.remember(
             "last_boot",
             "JARVIS Started"
@@ -76,11 +90,13 @@ class Jarvis:
 
         print(
             "Memory:",
-            self.memory.recall("last_boot")
+            self.memory.recall(
+                "last_boot"
+            )
         )
 
         print("\nMission Plan")
 
-        for task in plan.tasks:
+        for task in context.plan.tasks:
 
             print(f"- {task.name}")

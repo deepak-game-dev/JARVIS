@@ -3,10 +3,12 @@ from brain.decision import Decision
 
 class DecisionEngine:
 
-    def decide(self, understanding):
+    def decide(self, understanding, capabilities=None):
 
         return Decision(
 
-            goal=understanding["goal"]
+            goal=understanding.goal.description,
+
+            candidates=capabilities
 
         )
