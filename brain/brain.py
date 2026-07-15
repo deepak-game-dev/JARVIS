@@ -1,20 +1,25 @@
-from kernel.module import Module
+from brain.reasoning import ReasoningEngine
+from brain.decision_engine import DecisionEngine
 
 
-class Brain(Module):
+class Brain:
 
     def __init__(self):
 
-        super().__init__("Brain")
+        self.name = "brain"
+
+        self.reasoning = ReasoningEngine()
+
+        self.decision = DecisionEngine()
 
     def start(self):
 
         print("Brain started.")
 
-    def stop(self):
+    def think(self, mission):
 
-        print("Brain stopped.")
+        understanding = self.reasoning.understand(mission)
 
-    def think(self):
+        decision = self.decision.decide(understanding)
 
-        return "Brain operational."
+        return decision
