@@ -1,10 +1,11 @@
 from config.settings import PROJECT_NAME, VERSION
 
-from core.identity import Identity
-from core.brain import Brain
+from identity.identity import Identity
+from brain.brain import Brain
 
 from kernel.kernel import Kernel
-
+from skills.manager import SkillManager
+from skills.system.hello import HelloSkill
 
 class Jarvis:
 
@@ -22,6 +23,10 @@ class Jarvis:
 
         self.kernel.modules.register(self.brain)
 
+        self.skills = SkillManager()
+
+        self.skills.register(HelloSkill())
+
     def start(self):
 
         print("=" * 50)
@@ -33,5 +38,7 @@ class Jarvis:
         self.kernel.boot()
 
         print(self.brain.think())
+
+        print(self.skills.get("hello").execute())
 
         print("=" * 50)

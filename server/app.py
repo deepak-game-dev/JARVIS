@@ -1,4 +1,4 @@
-from core.jarvis import Jarvis
+from jarvis.jarvis import Jarvis
 
 
 def main():
