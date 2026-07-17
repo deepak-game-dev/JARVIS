@@ -1,13 +1,23 @@
 class Registry:
+    """
+    Simple service registry for JARVIS.
+    Stores shared services that other modules can access.
+    """
 
     def __init__(self):
+        self._services = {}
 
-        self.services = {}
+    def register(self, name: str, service):
+        self._services[name] = service
 
-    def register(self, name, service):
+    def get(self, name: str):
+        return self._services.get(name)
 
-        self.services[name] = service
+    def has(self, name: str):
+        return name in self._services
 
-    def get(self, name):
+    def remove(self, name: str):
+        self._services.pop(name, None)
 
-        return self.services.get(name)
+    def list_services(self):
+        return list(self._services.keys())

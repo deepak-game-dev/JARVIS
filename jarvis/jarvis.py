@@ -78,11 +78,7 @@ class Jarvis:
         print(context.decision)
 
         print(self.skills.get("hello").execute())
-        print(
-            self.skills.get("research").execute(
-                mission=startup_mission
-            )
-        )
+        print(context.result)
         self.memory.remember(
             "last_boot",
             "JARVIS Started"

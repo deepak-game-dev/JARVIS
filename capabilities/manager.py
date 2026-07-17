@@ -1,4 +1,5 @@
 from capabilities.registry import CapabilityRegistry
+from skills.research.research import ResearchSkill
 
 
 class CapabilityManager:
@@ -7,14 +8,30 @@ class CapabilityManager:
 
         self.registry = CapabilityRegistry()
 
-    def available(self):
-
-        return self.registry.providers
+        # Register all available capabilities
+        self.registry.register(
+            ResearchSkill()
+        )
 
     def select(self, understanding):
 
-        # Version 1:
-        # simply return everything available.
-        # Later this becomes intelligent.
+        # Return the names of all registered capabilities
+        return list(
+            self.registry.providers.keys()
+        )
 
-        return self.available()
+    def execute(self, capability, **kwargs):
+
+        providers = self.registry.get(
+            capability
+        )
+
+        if not providers:
+            return {
+                "success": False,
+                "message": f"No provider for '{capability}'."
+            }
+
+        return providers[0].execute(
+            **kwargs
+        )

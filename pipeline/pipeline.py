@@ -15,18 +15,11 @@ class MissionPipeline:
 
     def process(self, mission):
 
-        context = PipelineContext(
-
-            mission
-
-        )
+        context = PipelineContext(mission)
 
         context.understanding = (
-
             self.brain.reasoning
-
             .understand(mission)
-
         )
 
         available = self.capabilities.select(
@@ -41,15 +34,18 @@ class MissionPipeline:
         )
 
         context.plan = (
-
             self.planner
-
             .create_plan_from_decision(
-
                 context.decision
-
             )
-
         )
+
+        # Execute the selected capability
+        if context.decision.capability:
+
+            context.result = self.capabilities.execute(
+                context.decision.capability,
+                mission=mission
+            )
 
         return context
