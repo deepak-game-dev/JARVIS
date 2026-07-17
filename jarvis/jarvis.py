@@ -74,10 +74,23 @@ class Jarvis:
             startup_mission
         )
 
-        print("Brain Decision")
+        print("\n========== BRAIN ==========")
+
+        print("Reasoning:")
+        print(context.decision.reasoning)
+
+        print("\nCapability:")
+        print(context.decision.capability)
+
+        print("\nConfidence:")
+        print(context.decision.confidence)
+
+        print("\nBrain Decision")
         print(context.decision)
 
         print(self.skills.get("hello").execute())
+
+        print("\nResult:")
         print(context.result)
         self.memory.remember(
             "last_boot",

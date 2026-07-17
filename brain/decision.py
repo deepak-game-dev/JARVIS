@@ -4,10 +4,28 @@ from dataclasses import dataclass
 @dataclass
 class Decision:
 
-    goal: str
+    def __init__(
 
-    capability: str | None = None
+        self,
 
-    confidence: float = 0.0
+        goal,
 
-    candidates: list | None = None
+        capability,
+
+        confidence,
+
+        reasoning,
+
+        candidates
+
+    ):
+
+        self.goal = goal
+
+        self.capability = capability
+
+        self.confidence = confidence
+
+        self.reasoning = reasoning
+
+        self.candidates = candidates

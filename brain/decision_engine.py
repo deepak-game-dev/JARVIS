@@ -1,20 +1,31 @@
 from brain.decision import Decision
+from services.ai_service import AIService
 
 
 class DecisionEngine:
 
+    def __init__(self):
+
+        self.ai = AIService()
+
     def decide(self, understanding, capabilities=None):
 
-        capability = None
+        result = self.ai.choose_capability(
 
-        if capabilities:
+            goal=understanding.goal.description,
 
-            if "research" in capabilities:
-                capability = "research"
+            capabilities=capabilities
+        )
 
         return Decision(
+
             goal=understanding.goal.description,
-            capability=capability,
-            confidence=1.0 if capability else 0.0,
-            candidates=capabilities or []
+
+            capability=result["capability"],
+
+            confidence=result["confidence"],
+
+            reasoning=result["reasoning"],
+
+            candidates=capabilities
         )

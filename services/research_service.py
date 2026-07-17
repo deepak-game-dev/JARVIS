@@ -1,41 +1,81 @@
-from typing import Dict
+from services.internet_service import InternetService
+from services.ai_service import AIService
 
 
 class ResearchService:
 
     def __init__(self):
-        pass
 
-    def search(self, query: str) -> Dict:
-        """
-        Searches the internet and returns structured data.
-        (Placeholder for now.)
-        """
+        self.internet = InternetService()
 
-        return {
-            "success": True,
-            "query": query,
-            "summary": "",
-            "sources": [],
-            "raw_data": []
-        }
-
-    def summarize(self, search_result: Dict) -> Dict:
-        """
-        Uses AI to summarize search results.
-        (Placeholder for now.)
-        """
-
-        return {
-            "success": True,
-            "query": search_result["query"],
-            "summary": "AI summary will appear here.",
-            "sources": search_result["sources"],
-            "raw_data": search_result["raw_data"]
-        }
+        self.ai = AIService()
 
     def research(self, query: str):
 
-        search_result = self.search(query)
+        use_internet = self.ai.needs_internet(query)
 
-        return self.summarize(search_result)
+        if not use_internet:
+
+            answer = self.ai.chat(query)
+
+            return {
+                "success": True,
+                "mode": "ai",
+                "summary": answer,
+                "sources": []
+            }
+
+        search = self.internet.search(query)
+
+        context = ""
+
+        for item in search.get("results", []):
+
+            context += f"""
+    Title: {item.get("title")}
+
+    URL: {item.get("url")}
+
+    Content:
+    {item.get("content")}
+
+    -------------------------
+    """
+
+        prompt = f"""
+    You are JARVIS.
+
+    Using ONLY the search results below,
+    answer the user's question.
+
+    Question:
+
+    {query}
+
+    Search Results:
+
+    {context}
+
+    Provide a detailed answer.
+    """
+
+        summary = self.ai.chat(prompt)
+
+        return {
+
+            "success": True,
+
+            "mode": "internet",
+
+            "summary": summary,
+
+            "sources": [
+
+                {
+                    "title": r["title"],
+                    "url": r["url"]
+                }
+
+                for r in search.get("results", [])
+            ]
+        }
