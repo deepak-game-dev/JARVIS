@@ -32,7 +32,7 @@ class MissionPipeline:
                 available
             )
         )
-
+        
         context.plan = (
             self.planner
             .create_plan_from_decision(

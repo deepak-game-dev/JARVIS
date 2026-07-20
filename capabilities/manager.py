@@ -15,10 +15,18 @@ class CapabilityManager:
 
     def select(self, understanding):
 
-        # Return the names of all registered capabilities
-        return list(
-            self.registry.providers.keys()
-        )
+        return [
+
+            {
+                "name": "research",
+                "description": (
+                    "Find information, answer questions, "
+                    "use internal knowledge and the internet "
+                    "when needed."
+                )
+            }
+
+        ]
 
     def execute(self, capability, **kwargs):
 

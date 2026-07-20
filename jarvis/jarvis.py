@@ -65,9 +65,7 @@ class Jarvis:
         self.kernel.boot()
 
         startup_mission = self.mission_factory.create(
-
-            "Remember that tomorrow I have an interview."
-
+            "Who created Unreal Engine?"
         )
 
         context = self.pipeline.process(

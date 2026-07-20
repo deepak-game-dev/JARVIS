@@ -1,6 +1,9 @@
 import os
 import json
+from dotenv import load_dotenv
 from openai import OpenAI
+
+load_dotenv()
 
 
 class AIService:
@@ -15,7 +18,7 @@ class AIService:
 
         )
 
-        self.model = "deepseek/deepseek-chat-v3-0324"
+        self.model = "openai/gpt-4.1-mini"
 
     def chat(self, prompt: str):
 
@@ -94,4 +97,31 @@ class AIService:
 
         response = self.chat(prompt)
 
-        return json.loads(response)
+        print("\n========== AI RAW RESPONSE ==========")
+        print(response)
+        print("=====================================\n")
+
+        # Remove markdown code fences if present
+        response = response.strip()
+
+        if response.startswith("```"):
+            lines = response.splitlines()
+
+            # Remove first line (```json or ```)
+            lines = lines[1:]
+
+            # Remove last line (```)
+            if lines and lines[-1].strip() == "```":
+                lines = lines[:-1]
+
+            response = "\n".join(lines)
+
+        try:
+            return json.loads(response)
+
+        except json.JSONDecodeError as e:
+
+            print("Failed to parse JSON:")
+            print(response)
+
+            raise e
