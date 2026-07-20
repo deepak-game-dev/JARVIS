@@ -51,7 +51,8 @@ class Jarvis:
         self.pipeline = MissionPipeline(
             self.brain,
             self.planner,
-            self.capabilities
+            self.capabilities,
+            self.memory
         )
         self.mission_factory = MissionFactory()
     def start(self):
@@ -65,7 +66,7 @@ class Jarvis:
         self.kernel.boot()
 
         startup_mission = self.mission_factory.create(
-            "Who created Unreal Engine?"
+            "My favorite engine is Unreal Engine."
         )
 
         context = self.pipeline.process(
@@ -90,17 +91,7 @@ class Jarvis:
 
         print("\nResult:")
         print(context.result)
-        self.memory.remember(
-            "last_boot",
-            "JARVIS Started"
-        )
-
-        print(
-            "Memory:",
-            self.memory.recall(
-                "last_boot"
-            )
-        )
+      
 
         print("\nMission Plan")
 

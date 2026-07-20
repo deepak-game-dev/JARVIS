@@ -2,6 +2,10 @@ from brain.reasoning import ReasoningEngine
 from brain.decision_engine import DecisionEngine
 from brain.goal_analyzer import GoalAnalyzer
 from brain.cognitive_engine import CognitiveEngine
+from brain.memory_reasoner import MemoryReasoner
+from services.ai_service import AIService
+
+
 class Brain:
 
     def __init__(self):
@@ -17,6 +21,13 @@ class Brain:
         self.decision = DecisionEngine()
 
         self.cognition = CognitiveEngine()
+
+        self.ai = AIService()
+
+        self.memory_reasoner = MemoryReasoner(
+            self.ai
+        )
+
     def start(self):
 
         print("Brain started.")

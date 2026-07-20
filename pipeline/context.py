@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from missions.mission import Mission
 
@@ -8,10 +8,16 @@ class PipelineContext:
 
     mission: Mission
 
-    understanding = None
+    understanding: object = None
 
-    decision = None
+    decision: object = None
 
-    plan = None
+    plan: object = None
 
-    result = None
+    result: object = None
+
+    # Memory retrieved before execution
+    memories: list = field(default_factory=list)
+
+    # New facts learned during execution
+    new_memories: list = field(default_factory=list)

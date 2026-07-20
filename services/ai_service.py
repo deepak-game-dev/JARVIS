@@ -97,9 +97,7 @@ class AIService:
 
         response = self.chat(prompt)
 
-        print("\n========== AI RAW RESPONSE ==========")
-        print(response)
-        print("=====================================\n")
+        
 
         # Remove markdown code fences if present
         response = response.strip()
@@ -121,7 +119,6 @@ class AIService:
 
         except json.JSONDecodeError as e:
 
-            print("Failed to parse JSON:")
-            print(response)
+         
 
             raise e
