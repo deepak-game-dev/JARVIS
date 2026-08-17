@@ -4,6 +4,7 @@ from brain.goal_analyzer import GoalAnalyzer
 from brain.cognitive_engine import CognitiveEngine
 from brain.memory_reasoner import MemoryReasoner
 from services.ai_service import AIService
+from brain.action_engine import ActionEngine
 
 
 class Brain:
@@ -27,6 +28,7 @@ class Brain:
         self.memory_reasoner = MemoryReasoner(
             self.ai
         )
+        self.action = ActionEngine()
 
     def start(self):
 

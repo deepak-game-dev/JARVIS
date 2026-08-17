@@ -1,9 +1,15 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
-class PipelineResult:
+class ExecutionResult:
 
-    success: bool = True
+    success: bool
+
+    action: str
 
     message: str = ""
+
+    data: dict = field(default_factory=dict)
+
+    sources: list = field(default_factory=list)

@@ -55,6 +55,15 @@ class Jarvis:
             self.memory
         )
         self.mission_factory = MissionFactory()
+    def process(self, text):
+
+        mission = self.mission_factory.create(
+            text
+        )
+
+        return self.pipeline.process(
+            mission
+        )
     def start(self):
 
         print("=" * 50)
@@ -65,36 +74,14 @@ class Jarvis:
 
         self.kernel.boot()
 
-        startup_mission = self.mission_factory.create(
+        startup_context = self.process(
             "My favorite engine is Unreal Engine."
         )
 
-        context = self.pipeline.process(
-            startup_mission
+        print("\nJARVIS Result:")
+
+        print(
+            startup_context.result
         )
 
-        print("\n========== BRAIN ==========")
-
-        print("Reasoning:")
-        print(context.decision.reasoning)
-
-        print("\nCapability:")
-        print(context.decision.capability)
-
-        print("\nConfidence:")
-        print(context.decision.confidence)
-
-        print("\nBrain Decision")
-        print(context.decision)
-
-        print(self.skills.get("hello").execute())
-
-        print("\nResult:")
-        print(context.result)
-      
-
-        print("\nMission Plan")
-
-        for task in context.plan.tasks:
-
-            print(f"- {task.name}")
+        

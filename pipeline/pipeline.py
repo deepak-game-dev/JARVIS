@@ -1,4 +1,5 @@
 from pipeline.context import PipelineContext
+from pipeline.result import ExecutionResult
 
 
 class MissionPipeline:
@@ -25,6 +26,8 @@ class MissionPipeline:
             self.brain.reasoning
             .understand(mission)
         )
+
+        # Step 3: Analyze memory intent
         memory = self.brain.memory_reasoner.extract(
             mission
         )
@@ -32,33 +35,80 @@ class MissionPipeline:
         if memory.get("remember"):
 
             context.new_memories.append(memory)
-        # Step 3: Select capability
-        available = self.capabilities.select(
-            context.understanding
+
+        # Step 4: Decide what action JARVIS should take
+        context.action = self.brain.action.decide(
+            goal=context.understanding.goal.description,
+            capabilities=self.capabilities.select(
+                context.understanding
+            ),
+            memory=context.memories,
+            memory_intent=memory
         )
 
-        # Step 4: Decide
-        context.decision = (
-            self.brain.decision.decide(
-                context.understanding,
-                available
+        
+        memory = self.brain.memory_reasoner.extract(
+            mission
+        )
+
+        if memory.get("remember"):
+
+            context.new_memories.append(memory)
+        # Step 5: Execute the selected action
+
+        if context.action.type == "remember":
+
+            context.result = ExecutionResult(
+                success=True,
+                action="remember",
+                message="Memory stored."
             )
-        )
 
-        # Step 5: Plan
-        context.plan = (
-            self.planner
-            .create_plan_from_decision(
-                context.decision
+        elif context.action.type == "execute_capability":
+
+            available = self.capabilities.select(
+                context.understanding
             )
-        )
 
-        # Step 6: Execute
-        if context.decision.capability:
+            context.decision = (
+                self.brain.decision.decide(
+                    context.understanding,
+                    available
+                )
+            )
 
-            context.result = self.capabilities.execute(
-                context.decision.capability,
-                mission=mission
+            context.plan = (
+                self.planner
+                .create_plan_from_decision(
+                    context.decision
+                )
+            )
+
+            if context.decision.capability:
+
+                result = self.capabilities.execute(
+                    context.decision.capability,
+                    mission=mission
+                )
+
+                context.result = ExecutionResult(
+                    success=result.get("success", False),
+                    action="execute_capability",
+                    message=result.get("summary", result.get("message", "")),
+                    data=result,
+                    sources=result.get("sources", [])
+                )
+
+        elif context.action.type == "respond":
+
+            response = self.brain.ai.chat(
+                context.understanding.goal.description
+            )
+
+            context.result = ExecutionResult(
+                success=True,
+                action="respond",
+                message=response
             )
 
         # Step 7: Save newly learned memories

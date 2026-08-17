@@ -10,6 +10,8 @@ class PipelineContext:
 
     understanding: object = None
 
+    action: object = None
+
     decision: object = None
 
     plan: object = None
